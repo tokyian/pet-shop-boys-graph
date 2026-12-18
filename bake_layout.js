@@ -1,18 +1,3 @@
-/*
- * bake_layout.js — один раз «запекает» раскладку графа для телефона.
- *
- * Запускает ту же физику vis-network с теми же настройками, что в index.html
- * (forceAtlas2Based, 3000 итераций, gravitationalConstant -270, изогнутые
- * dynamic-связи), но без браузера, и сохраняет в layout.json:
- *   nodes — координаты слов,
- *   via   — положение «изгиба» каждой связи.
- * build_mobile.py вшивает их в mobile.html: телефон открывает граф уже
- * таким же, как на ПК, и физику при запуске не считает.
- *
- * Запуск (один раз, пока данные в index.html не меняются; ~1.5 минуты):
- *     npm install jsdom@24 vis-network@9.1.2
- *     node bake_layout.js
- */
 const fs = require("fs");
 const path = require("path");
 const { JSDOM, VirtualConsole } = require("jsdom");
